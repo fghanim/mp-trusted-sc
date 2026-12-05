@@ -1,0 +1,14 @@
+From the ResolutionSCsys perspective, ResolutionSCprotocol is made of  GeneralSC2, GeneralSC1, ResolutionSC, ParticipatingEntity1, and ParticipatingEntity2!
+From the ResolutionSCsys perspective, GeneralSC1 sends Start_Exc to ResolutionSC!
+From the ResolutionSCsys perspective, ResolutionSC sends ResolveIssue1 to ParticipatingEntity1!
+From the ResolutionSCsys perspective, ResolutionSC sends ResolveIssue1 to ParticipatingEntity2!
+From the ResolutionSCsys perspective, ParticipatingEntity1 sends Respond to ParticipatingEntity2!
+From the ResolutionSCsys perspective, ParticipatingEntity2 sends Okay to ParticipatingEntity1!
+From the ResolutionSCsys perspective, ParticipatingEntity1 sends IssueResolved to ResolutionSC!
+From the ResolutionSCsys perspective, ResolutionSC sends Complete to GeneralSC1!
+From the ResolutionSCsys perspective, GeneralSC2 sends Start_Exc to ResolutionSC!
+From the ResolutionSCsys perspective, ResolutionSC sends ResolveIssue2 to ParticipatingEntity1!
+From the ResolutionSCsys perspective, ResolutionSC sends ResolveIssue2 to ParticipatingEntity2!
+From the ResolutionSCsys perspective, ParticipatingEntity1 sends Respond to ParticipatingEntity2!
+From the ResolutionSCsys perspective, ParticipatingEntity1 sends IssueNotResolved to ResolutionSC!
+From the ResolutionSCsys perspective, ResolutionSC sends Failed to GeneralSC2!

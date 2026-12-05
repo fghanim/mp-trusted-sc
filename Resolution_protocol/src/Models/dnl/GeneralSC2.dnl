@@ -1,0 +1,24 @@
+
+generates output on Start_Exc!
+accepts input on Failed!
+
+
+
+to start hold in sendStart_Exc for time 4!
+after sendStart_Exc output Start_Exc!
+from sendStart_Exc go to waitforFailed!
+
+output event for sendStart_Exc  
+<%//Add your own code
+output.add(outStart_Exc,null);%>!
+
+internal event for sendStart_Exc  
+<%//place your own code for internal event here.%>!
+passivate in waitforFailed!
+when in waitforFailed and receive Failed go to passive!
+
+external event for waitforFailed with Failed 
+<%//Add your own code
+Serializable variable = messageList.get(0).getData();%>!
+passivate in passive!
+

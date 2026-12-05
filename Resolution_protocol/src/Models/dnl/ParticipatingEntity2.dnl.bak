@@ -1,0 +1,32 @@
+
+accepts input on Respond !
+generates output on Okay !
+
+to start, passivate in waitforResolveIssue1 !
+when in waitforResolveIssue1 and receive ResolveIssue1 go to sendOkay!
+external event for waitforResolveIssue1 with ResolveIssue1
+<%//Add your own code
+Serializable variable = messageList.get(0).getData();
+%>!
+hold in sendOkay for time 1!
+after sendOkay output Okay!
+from sendOkay go to waitforResolveIssue2!output event for sendOkay
+<%//Add your own code
+output.add(outOkay,null);
+%>!
+
+internal event for sendOkay
+<%//place your own code for internal event here.
+%>!
+passivate in waitforResolveIssue2 !
+when in waitforResolveIssue2 and receive ResolveIssue2 go to waitforRespond!external event for waitforResolveIssue2 with ResolveIssue2
+<%//Add your own code
+Serializable variable = messageList.get(0).getData();
+%>!
+passivate in waitforRespond !
+when in waitforRespond and receive Respond go to passive!
+external event for waitforRespond with Respond
+<%//Add your own code
+Serializable variable = messageList.get(0).getData();
+%>!
+passivate in passive!

@@ -1,0 +1,60 @@
+
+accepts input on IssueNotResolved !
+generates output on Failed !
+
+to start, hold in sendResolveIssue1 for time 1!
+after sendResolveIssue1 output ResolveIssue1!
+from sendResolveIssue1 go to waitforIssueResolved!
+output event for sendResolveIssue1
+<%//Add your own code
+output.add(outResolveIssue1,null);
+%>!
+internal event for sendResolveIssue1
+<%//place your own code for internal event here.
+%>!
+passivate in waitforIssueResolved !
+when in waitforIssueResolved and receive IssueResolved go to sendComplete!external event for waitforIssueResolved with IssueResolved
+<%//Add your own code
+Serializable variable = messageList.get(0).getData();
+%>!
+hold in sendComplete for time 1!
+after sendComplete output Complete!
+from sendComplete go to waitforStart_Exc!output event for sendComplete
+<%//Add your own code
+output.add(outComplete,null);
+%>!
+
+internal event for sendComplete
+<%//place your own code for internal event here.
+%>!
+passivate in waitforStart_Exc !
+when in waitforStart_Exc and receive Start_Exc go to sendResolveIssue2!external event for waitforStart_Exc with Start_Exc
+<%//Add your own code
+Serializable variable = messageList.get(0).getData();
+%>!
+hold in sendResolveIssue2 for time 1!
+after sendResolveIssue2 output ResolveIssue2!
+from sendResolveIssue2 go to waitforIssueNotResolved!output event for sendResolveIssue2
+<%//Add your own code
+output.add(outResolveIssue2,null);
+%>!
+
+internal event for sendResolveIssue2
+<%//place your own code for internal event here.
+%>!
+passivate in waitforIssueNotResolved !
+when in waitforIssueNotResolved and receive IssueNotResolved go to sendFailed!external event for waitforIssueNotResolved with IssueNotResolved
+<%//Add your own code
+Serializable variable = messageList.get(0).getData();
+%>!
+hold in sendFailed for time 1!
+after sendFailed output Failed!
+from sendFailed go to passive!
+output event for sendFailed
+<%//Add your own code
+output.add(outFailed,null);
+%>!
+internal event for sendFailed
+<%//place your own code for internal event here.
+%>!
+passivate in passive!

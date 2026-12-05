@@ -1,0 +1,51 @@
+
+accepts input on ResolveIssue2 !
+generates output on IssueNotResolved !
+
+to start, passivate in waitforResolveIssue1 !
+when in waitforResolveIssue1 and receive ResolveIssue1 go to waitforOkay!
+external event for waitforResolveIssue1 with ResolveIssue1
+<%//Add your own code
+Serializable variable = messageList.get(0).getData();
+%>!
+passivate in waitforOkay !
+when in waitforOkay and receive Okay go to sendIssueResolved!external event for waitforOkay with Okay
+<%//Add your own code
+Serializable variable = messageList.get(0).getData();
+%>!
+hold in sendIssueResolved for time 1!
+after sendIssueResolved output IssueResolved!
+from sendIssueResolved go to waitforResolveIssue2!output event for sendIssueResolved
+<%//Add your own code
+output.add(outIssueResolved,null);
+%>!
+
+internal event for sendIssueResolved
+<%//place your own code for internal event here.
+%>!
+passivate in waitforResolveIssue2 !
+when in waitforResolveIssue2 and receive ResolveIssue2 go to sendRespond!external event for waitforResolveIssue2 with ResolveIssue2
+<%//Add your own code
+Serializable variable = messageList.get(0).getData();
+%>!
+hold in sendRespond for time 1!
+after sendRespond output Respond!
+from sendRespond go to sendIssueNotResolved!output event for sendRespond
+<%//Add your own code
+output.add(outRespond,null);
+%>!
+
+internal event for sendRespond
+<%//place your own code for internal event here.
+%>!
+hold in sendIssueNotResolved for time 1!
+after sendIssueNotResolved output IssueNotResolved!
+from sendIssueNotResolved go to passive!
+output event for sendIssueNotResolved
+<%//Add your own code
+output.add(outIssueNotResolved,null);
+%>!
+internal event for sendIssueNotResolved
+<%//place your own code for internal event here.
+%>!
+passivate in passive!

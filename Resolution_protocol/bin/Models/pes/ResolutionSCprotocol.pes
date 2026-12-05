@@ -1,0 +1,4 @@
+set name of model as ResolutionSCprotocol !
+pruned from ResolutionSCprotocol.ses !
+mergeAll from ResolutionSCprotocol.ses !
+write class files !
